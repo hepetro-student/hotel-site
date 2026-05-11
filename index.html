@@ -2,12 +2,8 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Азия Тур | Путешествия мечты в Азию</title>
-    <!-- Google Fonts & простые шрифты -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
-    <!-- Font Awesome 6 (free) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunrise Travel Weekend | Туры в Юго-Восточную Азию</title>
     <style>
         * {
             margin: 0;
@@ -16,480 +12,410 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #ffffff;
-            color: #1e2a3e;
-            line-height: 1.5;
-            scroll-behavior: smooth;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
         }
 
-        .container {
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* header */
-        .header {
-            background: #0b2b26;
-            color: white;
-            padding: 18px 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-        }
-
-        .header .container {
+            padding: 0 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
         }
 
         .logo {
             font-size: 1.8rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
         }
 
         .logo span {
-            color: #f9b23f;
+            color: #ffd700;
+            margin-right: 10px;
+            font-size: 2rem;
         }
 
-        .nav-links a {
+        nav a {
             color: white;
             text-decoration: none;
-            margin-left: 32px;
-            font-weight: 500;
-            transition: 0.2s;
+            margin-left: 30px;
+            transition: color 0.3s;
         }
 
-        .nav-links a:hover {
-            color: #f9b23f;
+        nav a:hover {
+            color: #ffd700;
         }
 
-        /* Buttons */
-        .btn {
-            display: inline-block;
-            background: #f9b23f;
-            color: #0b2b26;
-            font-weight: 700;
-            padding: 12px 28px;
-            border-radius: 40px;
-            text-decoration: none;
-            transition: 0.25s;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-
-        .btn:hover {
-            background: #ffc65a;
-            transform: scale(1.02);
-            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid #f9b23f;
-            color: #f9b23f;
-        }
-
-        .btn-outline:hover {
-            background: #f9b23f;
-            color: #0b2b26;
-        }
-
-        /* hero */
+        /* Главный баннер */
         .hero {
-            background: linear-gradient(135deg, #0e3b34 0%, #1a5a4f 100%);
-            color: white;
-            padding: 80px 0;
-        }
-
-        .hero-grid {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%2300bcd4" width="1200" height="600"/><path fill="%23009688" d="M0 400 Q300 350 600 400 T1200 400 V600 H0 Z"/><circle fill="%23ffd700" cx="900" cy="150" r="60"/><path fill="%2300796b" d="M0 450 Q200 420 400 450 T800 450 T1200 450 V600 H0 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
             display: flex;
             align-items: center;
-            gap: 50px;
-            flex-wrap: wrap;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
         }
 
         .hero-content {
-            flex: 1;
+            max-width: 800px;
+            padding: 20px;
+            animation: fadeIn 1.5s;
         }
 
-        .hero-content h1 {
-            font-size: 3rem;
-            font-weight: 800;
-            line-height: 1.2;
+        .hero h1 {
+            font-size: 3.5rem;
             margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
         }
 
-        .hero-content p {
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
             font-size: 1.2rem;
-            margin-bottom: 32px;
-            opacity: 0.9;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
 
-        .hero-stats {
-            display: flex;
-            gap: 30px;
-            margin-top: 30px;
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
         }
 
-        .stat-item h3 {
-            font-size: 1.8rem;
-            font-weight: 800;
-        }
-
-        .hero-image {
-            flex: 1;
-            border-radius: 32px;
-            overflow: hidden;
-            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.3);
-        }
-
-        .hero-image img {
-            width: 100%;
-            height: auto;
-            display: block;
-            object-fit: cover;
-        }
-
-        /* Section general */
-        .section {
-            padding: 80px 0;
+        /* Секция направлений */
+        .destinations {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
         .section-title {
-            font-size: 2.2rem;
-            font-weight: 700;
             text-align: center;
-            margin-bottom: 16px;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #667eea;
         }
 
-        .section-sub {
-            text-align: center;
-            color: #5c6f87;
-            max-width: 700px;
-            margin: 0 auto 48px;
-            font-size: 1.1rem;
-        }
-
-        /* Tour Cards */
-        .cards-grid {
+        .destinations-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 32px;
-        }
-
-        .tour-card {
-            background: #ffffff;
-            border-radius: 28px;
-            overflow: hidden;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
-            transition: 0.3s ease;
-            border: 1px solid #eef2f0;
-        }
-
-        .tour-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 25px 40px rgba(0,0,0,0.1);
-        }
-
-        .card-img {
-            height: 220px;
-            overflow: hidden;
-        }
-
-        .card-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: 0.4s;
-        }
-
-        .tour-card:hover .card-img img {
-            transform: scale(1.05);
-        }
-
-        .card-content {
-            padding: 24px;
-        }
-
-        .card-title {
-            font-size: 1.6rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .card-details {
-            display: flex;
-            gap: 16px;
-            margin: 16px 0;
-            font-size: 0.9rem;
-            color: #4b6b5f;
-        }
-
-        .card-details i {
-            margin-right: 6px;
-            color: #f9b23f;
-        }
-
-        .price {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: #0b2b26;
-            margin: 16px 0;
-        }
-
-        .price small {
-            font-size: 0.9rem;
-            font-weight: 400;
-            color: #6c7a89;
-        }
-
-        /* Features */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 40px;
-            text-align: center;
-            margin-top: 20px;
-        }
-
-        .feature-icon {
-            font-size: 2.8rem;
-            color: #f9b23f;
-            margin-bottom: 16px;
-        }
-
-        .feature h4 {
-            font-size: 1.4rem;
-            margin-bottom: 12px;
-        }
-
-        /* Form section */
-        .contact-form {
-            background: #f6faf8;
-            border-radius: 40px;
-            padding: 48px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.02);
-        }
-
-        .form-group {
-            margin-bottom: 24px;
-        }
-
-        input, select, textarea {
-            width: 100%;
-            padding: 14px 20px;
-            border: 1px solid #cddfd8;
-            border-radius: 60px;
-            font-family: inherit;
-            font-size: 1rem;
-            transition: 0.2s;
-            background: white;
-        }
-
-        textarea {
-            border-radius: 28px;
-            resize: vertical;
-        }
-
-        input:focus, select:focus, textarea:focus {
-            outline: none;
-            border-color: #f9b23f;
-            box-shadow: 0 0 0 3px rgba(249,178,63,0.2);
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .btn-submit {
-            width: 100%;
-            background: #0b2b26;
-            color: white;
-            padding: 14px;
-            font-size: 1.1rem;
-            border-radius: 60px;
-        }
-
-        .btn-submit:hover {
-            background: #1f5247;
-        }
-
-        /* Footer */
-        .footer {
-            background: #0b2b26;
-            color: #cbd5e1;
-            padding: 48px 0 24px;
-        }
-
-        .footer-grid {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
-            margin-bottom: 40px;
         }
 
-        .footer-col h4 {
+        .destination-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .destination-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .destination-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.5));
+        }
+
+        .thailand {
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect fill="%2387ceeb" width="400" height="300"/><path fill="%23f4a460" d="M0 200 Q100 180 200 200 T400 200 V300 H0 Z"/><circle fill="%23ffd700" cx="80" cy="80" r="30"/><path fill="%2332cd32" d="M0 220 Q100 210 200 220 T400 220 V300 H0 Z"/></svg>');
+            background-size: cover;
+        }
+
+        .vietnam {
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect fill="%234682b4" width="400" height="300"/><path fill="%23228b22" d="M0 180 L100 200 L200 180 L300 200 L400 180 V300 H0 Z"/><circle fill="%23ff6347" cx="100" cy="100" r="25"/></svg>');
+            background-size: cover;
+        }
+
+        .indonesia {
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect fill="%2320b2aa" width="400" height="300"/><path fill="%23daa520" d="M0 220 Q100 200 200 220 T400 220 V300 H0 Z"/><circle fill="%23ff4500" cx="300" cy="60" r="35"/><path fill="%23228b22" d="M0 240 Q100 230 200 240 T400 240 V300 H0 Z"/></svg>');
+            background-size: cover;
+        }
+
+        .malaysia {
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect fill="%235f9ea0" width="400" height="300"/><path fill="%2332cd32" d="M0 190 Q100 170 200 190 T400 190 V300 H0 Z"/><circle fill="%23ffa500" cx="320" cy="90" r="28"/></svg>');
+            background-size: cover;
+        }
+
+        .destination-content {
+            padding: 25px;
+        }
+
+        .destination-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+
+        .destination-content p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .features {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .feature-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            margin-bottom: 20px;
-            font-weight: 600;
-        }
-
-        .footer-col p, .footer-col a {
-            color: #b9d0c5;
-            text-decoration: none;
-            line-height: 1.8;
-        }
-
-        .social i {
-            font-size: 1.6rem;
-            margin-right: 18px;
-            transition: 0.2s;
-            color: #f9b23f;
-        }
-
-        .copyright {
-            text-align: center;
-            padding-top: 24px;
-            border-top: 1px solid #2b5a4e;
+            padding: 5px 12px;
+            border-radius: 20px;
             font-size: 0.85rem;
         }
 
-        /* responsive */
+        /* Секция преимуществ */
+        .benefits {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 80px 20px;
+        }
+
+        .benefits-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .benefit-item {
+            padding: 20px;
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .benefit-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Призыв к действию */
+        .final-cta {
+            padding: 100px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .final-cta h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .final-cta p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+        }
+
+        /* Футер */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .social-links {
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 2rem;
+            margin: 0 15px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ffd700;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         @media (max-width: 768px) {
-            .hero-content h1 {
-                font-size: 2.2rem;
+            .hero h1 {
+                font-size: 2rem;
             }
-            .header .container {
-                flex-direction: column;
-                gap: 15px;
+            
+            .hero p {
+                font-size: 1.2rem;
             }
-            .nav-links a {
-                margin: 0 12px;
+
+            .logo {
+                font-size: 1.3rem;
             }
-            .contact-form {
-                padding: 28px;
+
+            nav {
+                display: none;
             }
-            .form-row {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-            .section {
-                padding: 60px 0;
+
+            .section-title {
+                font-size: 2rem;
             }
         }
     </style>
 </head>
 <body>
-
-<header class="header">
-    <div class="container">
-        <div class="logo">Азия<span>Тур</span></div>
-        <div class="nav-links">
-            <a href="#tours">Туры</a>
-            <a href="#advantages">Преимущества</a>
-            <a href="#contact">Контакты</a>
+    <!-- Шапка -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <span>🌅</span>
+                SUNRISE TRAVEL WEEKEND
+            </div>
+            <nav>
+                <a href="#destinations">Направления</a>
+                <a href="#benefits">Преимущества</a>
+                <a href="#contact">Контакты</a>
+            </nav>
         </div>
-    </div>
-</header>
+    </header>
 
-<main>
-    <!-- Hero Section -->
+    <!-- Главный баннер -->
     <section class="hero">
-        <div class="container hero-grid">
-            <div class="hero-content">
-                <h1>Открой Азию <br> своей мечты</h1>
-                <p>Авторские туры в Таиланд, Вьетнам, Японию, Индонезию и на Бали. Выгодные цены, комфорт и незабываемые впечатления.</p>
-                <a href="#tours" class="btn">Выбрать тур →</a>
-                <div class="hero-stats">
-                    <div class="stat-item"><h3>3500+</h3><p>счастливых туристов</p></div>
-                    <div class="stat-item"><h3>12</h3><p>стран Азии</p></div>
-                    <div class="stat-item"><h3>24/7</h3><p>поддержка</p></div>
-                </div>
-            </div>
-            <div class="hero-image">
-                <img src="https://images.pexels.com/photos/3155666/pexels-photo-3155666.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Пляж в Азии - райский уголок" loading="lazy">
-            </div>
+        <div class="hero-content">
+            <h1>Откройте для себя Юго-Восточную Азию!</h1>
+            <p>Райские пляжи, древние храмы и незабываемые приключения ждут вас</p>
+            <a href="#contact" class="cta-button">Начать путешествие ✈️</a>
         </div>
     </section>
 
-    <!-- Туры (карточки) -->
-    <section id="tours" class="section">
-        <div class="container">
-            <h2 class="section-title">Популярные азиатские туры</h2>
-            <p class="section-sub">Яркие впечатления, лучшие отели и экскурсии — под любые пожелания</p>
-            <div class="cards-grid">
-                <!-- карточка 1 Таиланд -->
-                <div class="tour-card">
-                    <div class="card-img">
-                        <img src="https://images.pexels.com/photos/3155666/pexels-photo-3155666.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Таиланд пляж">
-                    </div>
-                    <div class="card-content">
-                        <h3 class="card-title">Таиланд Dream</h3>
-                        <div class="card-details">
-                            <span><i class="fas fa-map-marker-alt"></i> Пхукет, Краби</span>
-                            <span><i class="fas fa-calendar-alt"></i> 7 ночей</span>
-                        </div>
-                        <p>Пляжный отдых, экскурсии на острова, ужин при свечах, райское спа.</p>
-                        <div class="price">$899 <small>/ на двоих</small></div>
-                        <a href="#contact" class="btn" style="width:100%; text-align:center;">Забронировать</a>
+    <!-- Направления -->
+    <section id="destinations" class="destinations">
+        <h2 class="section-title">Популярные направления</h2>
+        <div class="destinations-grid">
+            <div class="destination-card">
+                <div class="destination-image thailand"></div>
+                <div class="destination-content">
+                    <h3>🇹🇭 Таиланд</h3>
+                    <p>Страна улыбок приглашает вас насладиться белоснежными пляжами, экзотической кухней и древними храмами. Пхукет, Паттайя, Бангкок — каждый город уникален!</p>
+                    <div class="features">
+                        <span class="feature-tag">Пляжный отдых</span>
+                        <span class="feature-tag">Экскурсии</span>
+                        <span class="feature-tag">Дайвинг</span>
                     </div>
                 </div>
-                <!-- карточка 2 Вьетнам -->
-                <div class="tour-card">
-                    <div class="card-img">
-                        <img src="https://images.pexels.com/photos/2387873/pexels-photo-2387873.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Вьетнам бухта Халонг">
-                    </div>
-                    <div class="card-content">
-                        <h3 class="card-title">Вьетнам: Ханой + Халонг</h3>
-                        <div class="card-details">
-                            <span><i class="fas fa-map-marker-alt"></i> Ханой, залив</span>
-                            <span><i class="fas fa-calendar-alt"></i> 9 ночей</span>
-                        </div>
-                        <p>Круиз по заливу Халонг, уличная еда, культурное наследие.</p>
-                        <div class="price">$749 <small>/ на двоих</small></div>
-                        <a href="#contact" class="btn" style="width:100%; text-align:center;">Забронировать</a>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image vietnam"></div>
+                <div class="destination-content">
+                    <h3>🇻🇳 Вьетнам</h3>
+                    <p>Бухта Халонг, рисовые террасы, древний город Хойан — Вьетнам поразит вас своей красотой и гостеприимством. Идеальное сочетание природы и культуры!</p>
+                    <div class="features">
+                        <span class="feature-tag">Природа</span>
+                        <span class="feature-tag">История</span>
+                        <span class="feature-tag">Круизы</span>
                     </div>
                 </div>
-                <!-- карточка 3 Япония -->
-                <div class="tour-card">
-                    <div class="card-img">
-                        <img src="https://images.pexels.com/photos/1461024/pexels-photo-1461024.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Япония Киото">
-                    </div>
-                    <div class="card-content">
-                        <h3 class="card-title">Япония: Самурайский путь</h3>
-                        <div class="card-details">
-                            <span><i class="fas fa-map-marker-alt"></i> Токио, Киото</span>
-                            <span><i class="fas fa-calendar-alt"></i> 10 ночей</span>
-                        </div>
-                        <p>Сакура, храмы, футуристический Токио и гастро-тур.</p>
-                        <div class="price">$1599 <small>/ на двоих</small></div>
-                        <a href="#contact" class="btn" style="width:100%; text-align:center;">Забронировать</a>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image indonesia"></div>
+                <div class="destination-content">
+                    <h3>🇮🇩 Индонезия</h3>
+                    <p>Бали — остров богов, где встречаются джунгли и океан. Серфинг, йога-ретриты, вулканы и храмы создают неповторимую атмосферу гармонии!</p>
+                    <div class="features">
+                        <span class="feature-tag">Серфинг</span>
+                        <span class="feature-tag">Йога</span>
+                        <span class="feature-tag">Храмы</span>
                     </div>
                 </div>
-                <!-- карточка 4 Бали -->
-                <div class="tour-card">
-                    <div class="card-img">
-                        <img src="https://images.pexels.com/photos/2604470/pexels-photo-2604470.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Бали Индонезия">
-                    </div>
-                    <div class="card-content">
-                        <h3 class="card-title">Бали — Райский остров</h3>
-                        <div class="card-details">
-                            <span><i class="fas fa-map-marker-alt"></i> Убуд, Семиньяк</span>
-                            <span><i class="fas fa-calendar-alt"></i> 8 ночей</span>
-                        </div>
-                        <p>Йога, рисовые террасы, серфинг и экзотическая природа.</p>
-                        <div class="price">$1099 <small>/ на двоих</small></div>
-                        <a href="#contact" class="btn" style="width:100%; text-align:center;">Забронировать</a>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image malaysia"></div>
+                <div class="destination-content">
+                    <h3>🇲🇾 Малайзия</h3>
+                    <p>Современные небоскрёбы Куала-Лумпура и девственные пляжи островов. Малайзия — это удивительный микс культур, природы и технологий!</p>
+                    <div class="features">
+                        <span class="feature-tag">Города</span>
+                        <span class="feature-tag">Острова</span>
+                        <span class="feature-tag">Шопинг</span>
                     </div>
                 </div>
             </div>
@@ -497,155 +423,59 @@
     </section>
 
     <!-- Преимущества -->
-    <section id="advantages" class="section" style="background: #fafcfa;">
-        <div class="container">
-            <h2 class="section-title">Почему выбирают нас</h2>
-            <p class="section-sub">Заботливый сервис и глубокое знание Азии</p>
-            <div class="features-grid">
-                <div class="feature">
-                    <div class="feature-icon"><i class="fas fa-passport"></i></div>
-                    <h4>Визовая поддержка</h4>
-                    <p>Поможем с визами и документами в любую точку Азии</p>
+    <section id="benefits" class="benefits">
+        <div class="benefits-content">
+            <h2 class="section-title" style="color: white;">Почему выбирают нас?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Индивидуальный подход</h3>
+                    <p>Мы создаём туры специально под ваши пожелания и бюджет</p>
                 </div>
-                <div class="feature">
-                    <div class="feature-icon"><i class="fas fa-hotel"></i></div>
-                    <h4>Отели 4*-5*</h4>
-                    <p>Только проверенные отели с высоким рейтингом</p>
+                <div class="benefit-item">
+                    <div class="benefit-icon">⭐</div>
+                    <h3>Опыт и надёжность</h3>
+                    <p>Более 10 лет отправляем клиентов в путешествия мечты</p>
                 </div>
-                <div class="feature">
-                    <div class="feature-icon"><i class="fas fa-plane-departure"></i></div>
-                    <h4>Прямые рейсы</h4>
-                    <p>Перелеты без пересадок или с оптимальным трансфером</p>
+                <div class="benefit-item">
+                    <div class="benefit-icon">💎</div>
+                    <h3>Лучшие предложения</h3>
+                    <p>Работаем напрямую с отелями и авиакомпаниями</p>
                 </div>
-                <div class="feature">
-                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
-                    <h4>24/7 Консьерж</h4>
-                    <p>Русскоговорящая поддержка во время поездки</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Отзывы (быстрые, для доверия) -->
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">Наши путешественники</h2>
-            <p class="section-sub">Реальные истории из поездок</p>
-            <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px,1fr));">
-                <div class="tour-card" style="padding: 24px; text-align: center;">
-                    <i class="fas fa-star" style="color:#f9b23f;"></i><i class="fas fa-star" style="color:#f9b23f;"></i><i class="fas fa-star" style="color:#f9b23f;"></i><i class="fas fa-star" style="color:#f9b23f;"></i><i class="fas fa-star" style="color:#f9b23f;"></i>
-                    <p style="margin:16px 0;">«Невероятный тур на Бали! Организация на высоте, все трансферы четко, отель топ. Спасибо АзияТур, обязательно вернемся»</p>
-                    <h4>— Екатерина, Москва</h4>
-                </div>
-                <div class="tour-card" style="padding: 24px; text-align: center;">
-                    <i class="fas fa-star" style="color:#f9b23f;"></i><i class="fas fa-star" style="color:#f9b23f;"></i><i class="fas fa-star" style="color:#f9b23f;"></i><i class="fas fa-star" style="color:#f9b23f;"></i><i class="fas fa-star" style="color:#f9b23f;"></i>
-                    <p style="margin:16px 0;">«Таиланд превзошел ожидания! Отличная экскурсионная программа + свободные дни. Вкусные завтраки, рекомендую!»</p>
-                    <h4>— Дмитрий, СПБ</h4>
-                </div>
-                <div class="tour-card" style="padding: 24px; text-align: center;">
-                    <i class="fas fa-star" style="color:#f9b23f;"></i><i class="fas fa-star" style="color:#f9b23f;"></i><i class="fas fa-star" style="color:#f9b23f;"></i><i class="fas fa-star" style="color:#f9b23f;"></i><i class="fas fa-star" style="color:#f9b23f;"></i>
-                    <p style="margin:16px 0;">«Япония — мечта! Гид был великолепен, все логистика идеальна. Спасибо за эмоции на всю жизнь.»</p>
-                    <h4>— Алина, Казань</h4>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🛡️</div>
+                    <h3>Полное сопровождение</h3>
+                    <p>Поддержка 24/7 на всех этапах вашего путешествия</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Форма связи / заявка -->
-    <section id="contact" class="section">
-        <div class="container">
-            <div class="contact-form">
-                <h2 class="section-title" style="text-align: left; margin-bottom: 8px;">Оставьте заявку</h2>
-                <p style="margin-bottom: 32px; color:#3e5a4f;">Мы перезвоним в течение 15 минут и подберем идеальный тур в Азию</p>
-                <form id="leadForm" action="#" method="post">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <input type="text" placeholder="Ваше имя" id="name" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="tel" placeholder="Номер телефона" id="phone" required>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <input type="email" placeholder="Email" id="email">
-                        </div>
-                        <div class="form-group">
-                            <select id="tourSelect">
-                                <option value="Таиланд Dream">Таиланд Dream</option>
-                                <option value="Вьетнам: Ханой + Халонг">Вьетнам: Ханой + Халонг</option>
-                                <option value="Япония: Самурайский путь">Япония: Самурайский путь</option>
-                                <option value="Бали — Райский остров">Бали — Райский остров</option>
-                                <option value="Другой тур / консультация">Другой тур / консультация</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <textarea rows="3" placeholder="Пожелания, даты, количество человек..."></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-submit">Отправить заявку <i class="fas fa-paper-plane"></i></button>
-                    <p style="font-size: 0.8rem; margin-top: 18px; color:#6f8a7c;"><i class="fas fa-lock"></i> Ваши данные защищены, никакого спама</p>
-                </form>
-                <div id="formMessage" style="margin-top: 20px; font-weight: 500;"></div>
-            </div>
-        </div>
+    <!-- Финальный призыв -->
+    <section class="final-cta">
+        <h2>Готовы к приключению?</h2>
+        <p>Свяжитесь с нами сегодня и начните планировать путешествие своей мечты!</p>
+        <a href="#contact" class="cta-button">Связаться с нами 📞</a>
     </section>
-</main>
 
-<footer class="footer">
-    <div class="container">
-        <div class="footer-grid">
-            <div class="footer-col">
-                <h4>АзияТур</h4>
-                <p>Экспертные туры по Азии с 2018 года.<br>Ваше путешествие начинается здесь.</p>
+    <!-- Футер -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="contact-info">
+                <h3 style="font-size: 2rem; margin-bottom: 20px;">SUNRISE TRAVEL WEEKEND</h3>
+                <p>📞 Телефон: +7 (XXX) XXX-XX-XX</p>
+                <p>📧 Email: info@sunrisetravel.ru</p>
+                <p>📍 Адрес: г. Москва, ул. Примерная, д. 1</p>
             </div>
-            <div class="footer-col">
-                <h4>Контакты</h4>
-                <p><i class="fas fa-phone-alt"></i> +7 (495) 123-45-67</p>
-                <p><i class="fab fa-whatsapp"></i> +7 999 888-77-66 (WhatsApp)</p>
-                <p><i class="far fa-envelope"></i> welcome@asiatour.ru</p>
+            <div class="social-links">
+                <a href="#">📘</a>
+                <a href="#">📷</a>
+                <a href="#">✈️</a>
+                <a href="#">💬</a>
             </div>
-            <div class="footer-col social">
-                <h4>Мы в соцсетях</h4>
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-telegram"></i></a>
-                <a href="#"><i class="fab fa-vk"></i></a>
-            </div>
+            <p style="margin-top: 20px; color: #95a5a6;">© 2026 Sunrise Travel Weekend. Все права защищены.</p>
+            <p style="color: #95a5a6;">Путешествуйте с нами — открывайте мир!</p>
         </div>
-        <div class="copyright">
-            © 2025 АзияТур — туристическое агентство. Все права защищены.
-        </div>
-    </div>
-</footer>
-
-<!-- Простая обработка формы + уведомление -->
-<script>
-    (function() {
-        const form = document.getElementById('leadForm');
-        const messageDiv = document.getElementById('formMessage');
-        
-        if (form) {
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const name = document.getElementById('name')?.value.trim();
-                const phone = document.getElementById('phone')?.value.trim();
-                if (!name || !phone) {
-                    messageDiv.innerHTML = '<span style="color:#c0392b;"><i class="fas fa-exclamation-circle"></i> Пожалуйста, укажите имя и номер телефона.</span>';
-                    return;
-                }
-                // имитация отправки данных
-                messageDiv.innerHTML = '<span style="color:#2c7a5e;"><i class="fas fa-spinner fa-pulse"></i> Отправка...</span>';
-                setTimeout(() => {
-                    messageDiv.innerHTML = '<span style="color:#0b2b26;"><i class="fas fa-check-circle"></i> Спасибо! Наш менеджер свяжется с вами в ближайшее время.</span>';
-                    form.reset();
-                    // очистить сообщение через 5 сек
-                    setTimeout(() => {
-                        if (messageDiv) messageDiv.innerHTML = '';
-                    }, 6000);
-                }, 800);
-            });
-        }
-    })();
-</script>
+    </footer>
 </body>
 </html>
